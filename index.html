@@ -281,7 +281,7 @@ $('platos').innerHTML=CARTA.map(([t,l])=>`<section><h3>${t}</h3><ul>${l.map(([n,
 const hoja=$('hoja'),carta=()=>{if(!hoja.open){hoja.showModal();hoja.scrollTop=0}};let mia=false;
 $('abre').onclick=()=>{carta();try{history.pushState(null,'','#carta');mia=true}catch{}};
 $('cierra').onclick=()=>hoja.close();
-hoja.addEventListener('close',()=>{if(location.hash!='#carta')return;try{if(mia)history.back();else history.replaceState(null,'',location.pathname+location.search)}catch{}mia=false});
+hoja.addEventListener('close',()=>{if(location.hash!='#carta')return;const y=scrollY,vuelve=()=>scrollTo({top:y,behavior:'instant'});addEventListener('popstate',()=>{vuelve();requestAnimationFrame(vuelve);setTimeout(vuelve,60)},{once:true});try{if(mia)history.back();else history.replaceState(null,'',location.pathname+location.search)}catch{}mia=false});
 const mira=()=>{if(location.hash=='#carta')carta();else if(hoja.open){mia=false;hoja.close()}}; // el botón Atrás del móvil la cierra
 addEventListener('popstate',mira);addEventListener('hashchange',mira);mira();
 
