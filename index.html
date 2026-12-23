@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bar Jarique, Lorca</title>
+<meta name="claude:search" content="Web de un bar de Lorca con fotografía real sobre negro. El nombre ocupa la pantalla de lado a lado y delante giran en 3D un café, una caña y un cóctel al bajar. Incluye carta por momentos del día, reserva por WhatsApp, horario y dirección.">
+<meta name="description" content="Bar Jarique, en la Corredera de Lorca. Cafés y tostadas por la mañana, aperitivo a mediodía y copas por la noche. Terraza en calle peatonal.">
+<!-- Al compartir el enlace: si cambia el dominio, cambiar estas dos direcciones -->
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bar Jarique, Lorca"><meta property="og:description" content="Cafés, aperitivo y copas en la Corredera. Mira la carta y reserva mesa.">
+<meta property="og:url" content="https://scilasystems-maker.github.io/web-bar-jarique-preview/">
+<meta property="og:image" content="https://scilasystems-maker.github.io/web-bar-jarique-preview/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex"><!-- Vista previa: quitar esta línea al publicar la web definitiva -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Cpath d='M27 13h16v25c0 9-5 14-14 14-8 0-13-4-14-12l11-2c0 3 1 4 3 4s3-1 3-4V23h-5z' fill='%23ece8e1'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="preload" as="image" href="img/cafe.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar Jarique","telephone":"+34635151420","address":{"@type":"PostalAddress","streetAddress":"Calle Colmenarico, 4","postalCode":"30800","addressLocality":"Lorca","addressRegion":"Murcia","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":37.6742087,"longitude":-1.6991734},"acceptsReservations":true,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"03:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"03:00"}]}
+</script>
+<style>
+/* Una sola letra (Archivo), negro de estudio y blanco hueso. El color lo ponen las fotos. */
+:root{color-scheme:dark;--negro:#0b0a09;--hueso:#ece8e1;--gris:#a29c93;--m:clamp(20px,3.2vw,52px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--hueso);font:400 18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,address{margin:0;padding:0;font-style:normal}ul{list-style:none}a{color:inherit}
+h2{font-weight:700;font-stretch:112%;font-size:clamp(36px,5vw,80px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><style>.nombre b,.esq,.pies,#contacto,#barra{opacity:1!important;transform:none!important}</style></noscript>
+<div id="grano" aria-hidden="true"></div>
+
+<style>
+#escena{height:400vh;position:relative}
+.set{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+/* Una luz de estudio arriba y su charco en el suelo */
+.set::before{opacity:var(--luz,1);content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(60% 62% at 50% 0,#38332d 0,#1d1a17 42%,transparent 100%),radial-gradient(46% 13% at 50% 84%,#2e2a25 0,#171412 55%,transparent 100%)}
+.nombre{position:absolute;z-index:-2;left:0;right:0;top:47%;translate:0 -54%;text-align:center;font-weight:800;font-stretch:112%;font-size:19vw;line-height:.74;letter-spacing:-.045em;white-space:nowrap;user-select:none}
+.nombre span{display:inline-block}
+#gl,#fija{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;touch-action:pan-y}
+#fija{object-fit:contain;padding:22svh 20vw 24svh;visibility:hidden}.sin3d #fija{visibility:visible}.sin3d #escena{height:100svh}
+/* Entrada: todo espera a estar cargado y sube a la vez */
+.nombre b{display:inline-block;font-weight:inherit;transition:transform 1.25s cubic-bezier(.16,1,.3,1) calc(var(--n)*55ms),opacity .7s calc(var(--n)*55ms)}
+.set::before,.set::after,.esq,.pies,#contacto,#barra{transition:opacity 1.1s .55s}
+html:not(.lista) .nombre b{transform:translateY(34%);opacity:0}
+html:not(.lista) :is(.set,x)::before,html:not(.lista) :is(.esq,.pies,#contacto,#barra){opacity:0}
+/* Grano de pelicula: quita el aspecto digital de los degradados */
+#grano{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.055;mix-blend-mode:overlay}
+.esq{position:absolute;font-size:16px;line-height:1.4;font-weight:500}
+.a3{left:var(--m);bottom:30px}.a4{right:var(--m);bottom:30px;text-align:right}
+.pies{position:absolute;left:0;right:0;bottom:112px;text-align:center}
+.pies p{position:absolute;left:var(--m);right:var(--m);bottom:0;font-size:clamp(18px,1.5vw,22px);font-weight:500;opacity:0;text-wrap:balance}
+.pies p:first-child{opacity:1;bottom:30px}
+.baja{position:absolute;left:0;right:0;bottom:-8px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;color:#c9c2b7;transition:opacity .4s}
+.baja svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:cae 1.7s ease-in-out infinite}
+@keyframes cae{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.movido .baja{opacity:0}
+/* Llamar y WhatsApp, siempre a mano */
+#contacto{position:fixed;z-index:31;right:var(--m);top:22px;display:flex;gap:8px}
+#contacto a,#barra{color:#fff;background:rgba(30,27,24,.66);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.4)}
+#contacto a{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 15px;border-radius:15px;text-decoration:none;font-size:16px;font-weight:600}
+#contacto a:last-child{background:var(--hueso);color:var(--negro)}
+#contacto svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){
+  #contacto a,#barra a,#barra button,.pide a,.sitio div a{transition:background .3s,color .3s,box-shadow .3s}
+  #contacto a:first-child:hover{background:rgba(70,62,54,.9)}#barra :is(a,button):not(:last-child):hover{background:rgba(255,255,255,.16)}
+  #contacto a:last-child:hover,#barra a:last-child:hover,.pide a:hover{background:#fff;box-shadow:0 0 0 4px rgba(236,232,225,.22)}
+  .claro #contacto a:last-child:hover,.sitio div a:hover{background:#3a332c;color:#fff}
+}
+.pide p{margin-top:16px;font-size:18px;max-width:26em;min-height:3em}
+/* Barra de vidrio */
+#barra{position:fixed;z-index:30;left:50%;bottom:22px;translate:-50% 0;display:flex;padding:6px;border-radius:18px}
+#barra button{background:none;border:0;cursor:pointer;color:inherit}
+#barra a,#barra button{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+#barra a[aria-current]{background:rgba(255,255,255,.14)}
+#barra a:last-child{background:var(--hueso);color:var(--negro);margin-left:6px}
+@media(max-width:760px){
+  .nombre{font-stretch:75%;top:45%}
+  .a3,.a4{display:none}.pies{bottom:104px}
+  #barra{left:12px;right:12px;bottom:12px;translate:none;justify-content:space-between}#barra a,#barra button{padding:0 11px;font-size:15px}#barra a:last-child{padding:0 15px;margin:0}
+}
+</style>
+<main>
+<section id="escena" aria-label="Bar Jarique">
+  <div class="set">
+    <h1 class="nombre" aria-label="Bar Jarique"><span aria-hidden="true"><b style="--n:0">J</b><b style="--n:1">A</b><b style="--n:2">R</b><b style="--n:3">I</b><b style="--n:4">Q</b><b style="--n:5">U</b><b style="--n:6">E</b></span></h1>
+    <img id="fija" src="img/cafe.webp" alt="Taza de café con leche">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <p class="esq a3" id="estado"></p>
+    <p class="esq a4">Terraza en<br>calle peatonal</p>
+    <div class="pies">
+      <p>Café y tostadas desde las ocho de la mañana</p>
+      <p>A mediodía, una caña y algo de picar en la terraza</p>
+      <p>De noche, copas. Viernes y sábados, hasta las tres</p>
+      <div class="baja">Desliza hacia abajo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+    </div>
+  </div>
+</section>
+<div id="contacto"><a href="tel:+34635151420" aria-label="Llamar al 635 15 14 20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.6-2.2 1.6a13 13 0 0 0 6.2 6.2l1.6-2.2 4.6 1.7V19a1.9 1.9 0 0 1-2.1 1.9A17 17 0 0 1 3.1 5.6 1.9 1.9 0 0 1 5 3.5z"/></svg>Llamar</a><a href="https://wa.me/34635151420"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M8.7 10.4h6.6M8.7 13.6h4.2"/></svg>WhatsApp</a></div>
+<nav id="barra" aria-label="Principal"><button type="button" id="abre" aria-haspopup="dialog">Carta</button><a href="#horario">Horario</a><a href="#donde">Dónde</a><a href="#reservar">Reservar</a></nav>
+
+<style>
+/* Un solo plano de cámara: de la primera taza a la barra encendida */
+#viaje{height:540vh;position:relative;background:var(--negro)}
+.plano{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl2{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fin{position:absolute;left:var(--m);right:var(--m);bottom:calc(5svh + 106px);opacity:0;pointer-events:none}
+.fin::before{content:"";position:absolute;inset:-34svh calc(var(--m)*-1) -30svh;background:linear-gradient(transparent,rgba(11,10,9,.88) 62%);opacity:var(--q,0)}
+.fin h2{position:relative;font-size:clamp(44px,8.4vw,150px);line-height:.92;font-weight:800;max-width:9em}
+.fin h2 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.fin h2 span b{display:block;font-weight:inherit;transform:translateY(calc((1 - var(--q,0))*110%))}
+.fin h2 span+span b{transform:translateY(calc((1 - var(--q2,0))*110%))}
+#viaje.plana{height:auto}#viaje.plana .plano{display:none}
+.carta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plana .carta{position:static;width:auto;height:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 24px;padding:80px var(--m)}
+.carta img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:12px}
+.carta li{font-size:24px;font-weight:600}
+</style>
+<section id="viaje" aria-label="Una vuelta por el bar">
+  <div class="plano"><canvas id="gl2" aria-hidden="true"></canvas>
+    <div class="fin"><h2><span><b>La última,</b></span><span><b>en la barra</b></span></h2></div></div>
+  <ul class="carta">
+    <li><img alt="" data-src="img/v-cafetera.webp">Café recién hecho, desde las ocho</li>
+    <li><img alt="" data-src="img/v-tostada.webp">Tostadas</li>
+    <li><img alt="" data-src="img/v-terraza.webp">La terraza, en calle peatonal y pleno centro</li>
+    <li><img alt="" data-src="img/v-aceitunas.webp">Gildas y conservas, jamón y queso al corte</li>
+    <li><img alt="" data-src="img/v-cocteles.webp">Cócteles</li>
+    <li><img alt="" data-src="img/v-vermut.webp">Ginebra, ron y whisky. Viernes y sábados, hasta las tres</li>
+  </ul>
+</section>
+
+<style>
+/* El horario son cañas: más llena, más tarde se cierra */
+#horario{height:170vh;position:relative}
+#horario .pega{position:sticky;top:0;height:100svh;padding:clamp(88px,12svh,130px) var(--m) 106px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,4svh,48px)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
+.cab h2+p{margin-top:8px;color:var(--gris)}#ahora{max-width:25em}
+.cab p{font-size:clamp(18px,1.6vw,24px);font-weight:500}
+#horas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.1vw,18px);min-height:0}
+#horas li{display:grid;grid-template-rows:minmax(0,1fr) auto auto;color:var(--gris);font-variant-numeric:tabular-nums}
+#horas b{font-size:clamp(17px,1.9vw,28px);line-height:1.2;margin-top:14px;color:var(--hueso);font-weight:600}
+#horas span{line-height:22px;font-size:clamp(13px,1.2vw,18px);white-space:nowrap}
+.vaso{position:relative;background:linear-gradient(90deg,#24201c,#171411 22%,#171411 80%,#2a2521);overflow:hidden}
+.vaso i{--l:clamp(0,(var(--p,0)*2.1 - .12 - var(--i)*.075)*1.5,1);position:absolute;left:0;right:0;bottom:calc(var(--b)*100%);height:calc(var(--a)*100%*var(--l));background:url(img/cerveza.webp) calc(var(--i)*16.66%) 0/auto 74svh;filter:brightness(.62) saturate(.8)}
+.hoy .vaso i{filter:none}
+#horas .hoy span{color:var(--hueso);font-weight:700}
+#horas .no span{font-size:clamp(11px,1.2vw,18px)}
+
+/* La reserva: la foto se abre hasta llenar la pantalla */
+#reserva{height:200vh;position:relative}
+#reservar{position:absolute;top:45%}
+#reserva .pega{--k:clamp(0,var(--p,0)*1.75,1);position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 var(--m) 70px}
+#reserva .foto{position:absolute;inset:0;clip-path:inset(calc((1 - var(--k))*24%) calc((1 - var(--k))*12%) calc((1 - var(--k))*24%) calc((1 - var(--k))*61%))}
+#reserva img{width:100%;height:100%;object-fit:cover;object-position:74% 50%;transform:scale(calc(1.32 - var(--k)*.3));filter:brightness(calc(1 - var(--k)*.42))}
+#reserva .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.82),rgba(11,10,9,.3) 62%,transparent);opacity:var(--k)}
+#reserva .dentro{position:relative}
+.frase{font-weight:700;font-stretch:112%;font-size:clamp(34px,5.4vw,98px);line-height:1.2;letter-spacing:-.03em;max-width:11.5em}
+.frase select{appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:3px solid rgba(236,232,225,.5);border-radius:0;padding:0 .04em;font-weight:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:1.1;cursor:pointer;field-sizing:content;max-width:100%;transition:border-color .2s}
+.frase select:hover{border-color:var(--hueso)}
+.frase option{font:400 17px Archivo,sans-serif;background:#1c1a17;color:var(--hueso)}
+.pide{margin-top:clamp(30px,4vw,56px)}
+.pide a,.sitio div a{display:inline-flex;align-items:center;min-height:60px;padding:0 30px;border-radius:14px;background:var(--hueso);color:var(--negro);font-weight:700;text-decoration:none;font-size:19px}
+
+/* Cierre, en claro */
+.sitio div a{background:#14120f;color:#ece8e1}
+.nota{grid-column:1/-1;display:flex;align-items:center;gap:18px;width:fit-content;text-decoration:none;font-size:19px;line-height:1.3;font-weight:500}
+.nota b{font-weight:800;font-stretch:112%;font-size:clamp(64px,7vw,112px);line-height:.8;letter-spacing:-.045em}
+.nota:hover span{text-decoration:underline}
+#contacto a:last-child{transition:background .25s,color .25s}.claro #contacto a:first-child,.claro #barra{background:rgba(22,19,17,.86)}.claro #contacto a:last-child{background:#14120f;color:#ece8e1}
+#donde{position:absolute;top:0}
+#sitio,footer{background:#ece8e1;color:#14120f}
+#sitio{position:relative;overflow:hidden;padding-top:clamp(90px,14vw,220px)}
+.cinta{font-weight:800;font-stretch:112%;font-size:clamp(50px,13.2vw,300px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;width:max-content;will-change:transform}
+.c1{transform:translateX(calc(var(--p,0)*-64vw + 40vw))}
+.c2{transform:translateX(calc(var(--p,0)*64vw - 28vw));background:url(img/v-vermut.webp) 50% calc(20% + var(--p,0)*60%)/100% auto;background-clip:text;-webkit-background-clip:text;color:transparent;filter:brightness(1.5) saturate(1.1);padding-bottom:.12em}
+.sitio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px clamp(32px,6vw,110px);align-items:end;padding:clamp(48px,6vw,96px) var(--m) clamp(70px,9vw,150px)}
+.sitio address{font-size:clamp(26px,3.3vw,54px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+.sitio p{font-size:19px;max-width:28em;margin-bottom:26px}
+footer{position:relative;overflow:hidden;color:#5f594f;font-size:14px}
+.final{text-align:center;font-weight:800;font-stretch:112%;line-height:.74;letter-spacing:-.045em;white-space:nowrap;color:#14120f;padding:.05em 0;transform:translateY(calc((1 - var(--p,0))*56%))}
+.final span{display:inline-block}
+.legal{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:clamp(40px,5vw,80px) var(--m) 118px;position:relative;background:#ece8e1}
+.legal p{max-width:62em}
+@media(max-width:760px){
+  #contacto{left:12px;right:12px;top:12px}#contacto a{flex:1;justify-content:center}
+  .final{font-stretch:75%}
+  #reserva .foto{clip-path:inset(calc((1 - var(--k))*12%) calc((1 - var(--k))*8%) calc((1 - var(--k))*56%) calc((1 - var(--k))*8%))}
+  #reserva .foto::after{background:linear-gradient(transparent,rgba(11,10,9,.9) 58%)}
+  #reserva .pega{justify-content:flex-end;padding-bottom:112px}
+  .sitio{grid-template-columns:minmax(0,1fr)}
+  .vaso i{background-size:auto 60svh}
+}
+</style>
+<section id="horario" data-p="fijo"><div class="pega">
+  <div class="cab"><div><h2>Horario</h2><p>Cuanto más llena, más tarde cerramos</p></div><p id="ahora"></p></div>
+  <ul id="horas"></ul>
+</div></section>
+
+<section id="reserva" data-p="fijo"><i id="reservar"></i><div class="pega">
+  <div class="foto"><img src="img/servir.webp" alt="Un cóctel servido sobre la barra" loading="lazy"></div>
+  <div class="dentro"><h2 class="sr">Reservar mesa</h2>
+    <p class="frase">Una mesa para <select id="rg" aria-label="Personas"></select> <select id="rd" aria-label="Día"></select> a las <select id="rh" aria-label="Hora"></select></p>
+    <div class="pide"><a id="wa" href="https://wa.me/34635151420">Pedirla por WhatsApp</a><p id="tras" role="status"></p></div></div>
+</div></section>
+
+<section id="sitio" data-p="paso"><i id="donde"></i>
+  <h2 class="sr">Dónde estamos</h2>
+  <div class="cinta c1" aria-hidden="true">EN PLENA</div>
+  <div class="cinta c2" aria-hidden="true">CORREDERA</div>
+  <div class="sitio">
+    <address>Bar en la Corredera<br>Calle Colmenarico, 4<br>30800 Lorca, Murcia</address>
+    <div><p>Terraza en calle peatonal, entrada accesible en silla de ruedas y pago con tarjeta o móvil.</p><a href="https://maps.google.com/maps?cid=7395840523142057474" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <!-- Dato de Google a 23/12/2026: actualizar de vez en cuando -->
+    <a class="nota" href="https://maps.google.com/maps?cid=7395840523142057474" target="_blank" rel="noopener"><b>4,3</b><span>de 5 en Google,<br>con 333 reseñas</span></a>
+  </div>
+</section>
+</main>
+<style>
+#hoja{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:#ece8e1;color:#14120f;overflow-y:auto;overscroll-behavior:contain}
+#hoja header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--m);background:#ece8e1}
+#hoja h2{font-size:clamp(34px,4.4vw,64px)}
+#hoja button{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:#14120f;color:#ece8e1;font-weight:600;cursor:pointer}
+#hoja .aviso{margin:4px var(--m) 0;padding:12px 16px;background:#14120f;color:#ece8e1;font-size:16px;width:fit-content;max-width:calc(100% - 2*var(--m))}
+#platos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(32px,5vw,84px);padding:clamp(32px,4vw,64px) var(--m) 90px;align-items:start}
+#platos h3{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.015em;margin-bottom:14px}
+#platos li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid rgba(20,18,15,.2);font-size:19px}
+#platos b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+html:has(#hoja[open]){overflow:hidden}
+@media(max-width:860px){#platos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="hoja" aria-labelledby="hojaT">
+  <header><h2 id="hojaT">Carta</h2><button type="button" id="cierra">Cerrar</button></header>
+  <p class="aviso">Carta de ejemplo: productos y precios por confirmar con el bar.</p>
+  <div id="platos"></div>
+</dialog>
+<footer data-p="fin"><div class="final" aria-hidden="true"><span>JARIQUE</span></div>
+<div class="legal"><p>Propuesta de web de Scila AI. Fotografías de muestra, no son del local. Horario, carta y teléfono pendientes de confirmar con el bar.</p><p>Fotos de Unsplash: Dani, Tamas Pap, Igor Stepanov, Kier in Sight, Edgar Chaparro, Adam Jaime, Chris Hahn, Ash Edmonds, Nuff y Timothy Dykes. De Pexels: Marta Dzedyshko y Nicola Barts.</p></div></footer>
+
+<script>
+{ // Horario y reserva: funcionan aunque el 3D no cargue
+const $=i=>document.getElementById(i);
+const N=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const H=[null,[8,23],[8,23],[8,23],[8,23],[8,27],[9,27]]; // 27 = las 3 de la madrugada
+const hh=h=>String(Math.floor(h)%24).padStart(2,'0')+':'+(h%1?'30':'00');
+const ahora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return{f:new Date(p.year,p.month-1,p.day),h:p.hour+p.minute/60}};
+// DÍAS ESPECIALES (mes-día, o año-mes-día). Sin horario: se pide confirmarlo. Con horario: ['Nochebuena',[8,17]]. Cerrado: ['Navidad',null]
+const ESP={'12-24':['Nochebuena'],'12-25':['Navidad'],'12-31':['Nochevieja'],'01-01':['Año Nuevo'],'01-06':['Reyes'],'2027-03-25':['Jueves Santo'],'2027-03-26':['Viernes Santo'],'05-01':['1 de mayo'],'06-09':['Día de la Región'],'08-15':['15 de agosto'],'10-12':['12 de octubre'],'11-01':['Todos los Santos'],'11-23':['San Clemente'],'12-06':['Día de la Constitución'],'12-08':['La Inmaculada']};
+const esp=f=>{const p=n=>String(n).padStart(2,'0'),k=p(f.getMonth()+1)+'-'+p(f.getDate());return ESP[f.getFullYear()+'-'+k]||ESP[k]};
+const duda=f=>{const e=esp(f);return e&&e.length==1?e[0]:''}; // festivo sin horario confirmado
+const HD=f=>{const e=esp(f);return e&&e.length>1?e[1]:H[f.getDay()]};
+const mas=(f,k)=>{const g=new Date(f);g.setDate(g.getDate()+k);return g};
+const estado=()=>{const{f,h}=ahora(),y=mas(f,-1),a=HD(y),b=HD(f),q=duda(f);let t;
+  if(a&&!duda(y)&&h+24<a[1])t='Abierto ahora<br>hasta las '+hh(a[1]);
+  else if(q)t='Hoy, '+q+':<br>confirma el horario';
+  else if(b&&h>=b[0]&&h<b[1])t='Abierto ahora<br>hasta las '+hh(b[1]);
+  else if(b&&h<b[0])t='Hoy abrimos<br>a las '+hh(b[0]);
+  else{let k=1;while(k<14&&!HD(mas(f,k)))k++;const g=mas(f,k),n=k==1?'mañana':'el '+N[g.getDay()];t=duda(g)?(k==1?'Mañana':'El '+N[g.getDay()])+', '+duda(g)+':<br>confirma el horario':'Abrimos '+n+'<br>a las '+hh(HD(g)[0])}
+  $('estado').innerHTML=t;
+  const w=[0,1,2,3,4,5,6].map(k=>mas(f,k)).filter(duda).map(g=>N[g.getDay()]+' '+g.getDate());
+  $('ahora').textContent=t.replace('<br>',' ')+'.'+(w.length?' Días especiales esta semana ('+w.join(', ')+'): llama antes de venir.':'')};
+estado();setInterval(estado,60000);
+// CARTA: cambiar aquí productos y precios. Al tener los reales, borrar también el párrafo .aviso
+const CARTA=[
+ ['Por la mañana',[['Café solo','1,30'],['Cortado','1,40'],['Café con leche','1,50'],['Infusiones','1,50'],['Tostada con aceite','1,50'],['Tostada con tomate','2,00'],['Tostada con tomate y jamón','3,50']]],
+ ['A mediodía',[['Caña','1,60'],['Copa de vino','2,50'],['Gilda','2,00'],['Empanadilla casera','2,00'],['Conserva del día','6,50'],['Tabla de queso','9,00'],['Jamón al corte','12,00']]],
+ ['Por la noche',[['Cóctel','8,00'],['Cóctel sin alcohol','6,00'],['Copa de ginebra','7,00'],['Copa de ron','7,00'],['Copa de whisky','7,00'],['Whisky de reserva','10,00']]]];
+$('platos').innerHTML=CARTA.map(([t,l])=>`<section><h3>${t}</h3><ul>${l.map(([n,p])=>`<li>${n}<b>${p} €</b></li>`).join('')}</ul></section>`).join('');
+// La carta tiene enlace propio (añadir #carta a la dirección): sirve para el QR de las mesas
+const hoja=$('hoja'),carta=()=>{if(!hoja.open){hoja.showModal();hoja.scrollTop=0}};let mia=false;
+$('abre').onclick=()=>{carta();try{history.pushState(null,'','#carta');mia=true}catch{}};
+$('cierra').onclick=()=>hoja.close();
+hoja.addEventListener('close',()=>{if(location.hash!='#carta')return;try{if(mia)history.back();else history.replaceState(null,'',location.pathname+location.search)}catch{}mia=false});
+const mira=()=>{if(location.hash=='#carta')carta();else if(hoja.open){mia=false;hoja.close()}}; // el botón Atrás del móvil la cierra
+addEventListener('popstate',mira);addEventListener('hashchange',mira);mira();
+
+const hoy=ahora();
+$('horas').innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const x=H[d];return`<li class="${d==hoy.f.getDay()?'hoy':''}${x?'':' no'}" style="--a:${x?(x[1]-x[0])/19:0};--b:${x?(x[0]-8)/19:0};--i:${i}"><div class="vaso"><i></i></div><b>${N[d][0].toUpperCase()+N[d].slice(1,3)}</b><span>${x?x[0]+' a '+x[1]%24:'Cerrado'}</span></li>`}).join('');
+
+const D=[...Array(14)].map((_,i)=>{const f=new Date(hoy.f);f.setDate(f.getDate()+i);return f});
+const horas=i=>{const x=HD(D[i]),o=[];if(x)for(let h=x[0];h<Math.min(x[1],26);h+=.5)if(i||h>hoy.h+.25)o.push(h);return o};
+const dia=i=>(i==0?'hoy, ':i==1?'mañana, ':'el ')+N[D[i].getDay()]+' '+D[i].getDate();
+const G=['una persona','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+$('rg').innerHTML=G.map((g,i)=>`<option value="${i+1}"${i==1?' selected':''}>${g}</option>`).join('');
+$('rd').innerHTML=D.map((_,i)=>horas(i).length?`<option value="${i}">${dia(i)}</option>`:'').join('');
+const pinta=()=>{const i=+$('rd').value,o=horas(i),v=+($('rh').value||21),s=o.includes(v)?v:o.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+  $('rh').innerHTML=o.map(h=>`<option value="${h}"${h==s?' selected':''}>${hh(h)}</option>`).join('');enlace()};
+const enlace=()=>{const f=D[+$('rd').value].toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(',',''),h=+$('rh').value,g=+$('rg').value;
+  $('wa').href='https://wa.me/34635151420?text='+encodeURIComponent(`Hola, ${duda(D[+$('rd').value])?'¿abrís y tenéis':'¿tenéis'} una mesa para ${g==1?'una persona':g+' personas'} el ${f} a las ${hh(h)}${h>=24?' (ya de madrugada)':''}?`)};
+$('wa').addEventListener('click',()=>{$('tras').textContent='Se abre WhatsApp con el mensaje ya escrito. Envíalo: la mesa queda reservada cuando el bar te conteste.'});
+pinta();$('rd').onchange=pinta;$('rh').onchange=$('rg').onchange=enlace;
+// Al actualizar la página se conserva lo elegido
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({g:$('rg').value,d:$('rd').value,h:$('rh').value}));
+hot?.ready?.(s=>{if(s?.d){$('rg').value=s.g;$('rd').value=s.d;pinta();$('rh').value=s.h;enlace()}});
+
+// Marca en el menú la sección que se está viendo
+const zonas=[['horario','horario'],['reserva','reservar'],['sitio','donde']].map(([i,a])=>[$(i),document.querySelector(`#barra a[href="#${a}"]`)]);
+const marca=()=>{const c=document.documentElement.classList;c.toggle('movido',scrollY>24);c.toggle('claro',$('sitio').getBoundingClientRect().top<46);for(const[s,a]of zonas){const b=s.getBoundingClientRect(),v=innerHeight/2;b.top<v&&b.bottom>v?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}};
+addEventListener('scroll',marca,{passive:true});marca();
+
+// Movimiento ligado al scroll: cada bloque recibe --p, de 0 a 1
+const movs=[...document.querySelectorAll('[data-p]')],lento=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pr=e=>{const b=e.getBoundingClientRect(),v=innerHeight;return e.dataset.p=='fijo'?-b.top/(b.height-v):e.dataset.p=='fin'?(v-b.top)/b.height:(v-b.top)/(b.height+v)};
+const vals=new Map;let corre=0;
+const mueve=()=>{let sigue=0;for(const e of movs){const m=Math.min(1,Math.max(0,pr(e))),a=vals.get(e)??m,n=lento?a+(m-a)*.12:m;if(Math.abs(m-n)>.0004)sigue=1;vals.set(e,n);if(n!==a||!e.style.cssText)e.style.setProperty('--p',n.toFixed(4))}
+  corre=sigue;if(sigue)requestAnimationFrame(mueve)};
+const tira=()=>{if(!corre){corre=1;requestAnimationFrame(mueve)}};
+addEventListener('scroll',tira,{passive:true});addEventListener('resize',tira);mueve();
+
+// Si el 3D tarda o falla, la portada entra igual con la foto fija
+const raiz=document.documentElement.classList;setTimeout(()=>{if(raiz.contains('lista'))return;raiz.add('lista','sin3d');const v=$('viaje');v.classList.add('plana');v.querySelectorAll('[data-src]').forEach(i=>i.src=i.dataset.src)},8000);
+{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),d=x.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);$('grano').style.background=`url(${c.toDataURL()})`}
+
+// El nombre ocupa el ancho exacto de la pantalla
+const ns=[...document.querySelectorAll('.nombre,.final')];
+const ajusta=()=>ns.forEach(n=>{n.style.fontSize='100px';n.style.fontSize=100*innerWidth*.945/n.firstElementChild.offsetWidth+'px'});
+ajusta();document.fonts?.ready.then(ajusta);addEventListener('resize',ajusta);
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+// Las fotos recortadas se montan sobre una malla con su relieve: por eso giran con volumen.
+import * as T from 'three';
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('gl');
+const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+const S=new T.Scene(),C=new T.PerspectiveCamera(24,1,.1,50);C.position.z=10;
+const ALTO=2*10*Math.tan(12*Math.PI/180); // alto visible en el plano del producto
+const tl=new T.TextureLoader(),carga=u=>new Promise((s,n)=>tl.load(u,t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=8;s(t)},undefined,n));
+// alto y ancho máximo sobre la pantalla, relieve, centro del objeto dentro de la foto, base
+const P=[{n:'cafe',al:.47,an:.74,re:.34,cx:.47,by:.03},{n:'cana',al:.67,an:.44,re:.3,cx:.5,by:.02},{n:'copa',al:.68,an:.92,re:.3,cx:.545,by:.02}];
+const vs=`uniform sampler2D z;uniform float re;varying vec2 u;varying float d;varying vec3 p;void main(){u=uv;d=texture2D(z,uv).r;vec3 q=position;q.z+=(d-.5)*re;vec4 m=modelMatrix*vec4(q,1.);p=m.xyz;gl_Position=projectionMatrix*viewMatrix*m;}`;
+const fs=`uniform sampler2D f,z;uniform float luz,gir,op,ag,negro,tt;varying vec2 u;varying float d;varying vec3 p;void main(){vec2 w=u+ag*.012*vec2(sin(u.y*58.+tt*1.7)+sin(u.y*23.-tt),cos(u.x*49.+tt*1.3)+cos(u.x*21.-tt*.8));vec4 c=texture2D(f,w);if(c.a<.012)discard;
+  vec2 e=vec2(.012,0.);float nx=texture2D(z,u-e.xy).r-texture2D(z,u+e.xy).r,ny=texture2D(z,u-e.yx).r-texture2D(z,u+e.yx).r;
+  float l=1.+clamp(nx*gir*2.4+ny*-.5,-.45,.5);                 // la luz del estudio recorre el volumen al girar
+  gl_FragColor=vec4(mix(c.rgb*l*luz,vec3(.043,.039,.035),negro),c.a*op);}`; // «negro» apaga el líquido hasta el fondo de la página
+const obj=await Promise.all(P.map(async c=>{const[f,z]=await Promise.all([carga(`img/${c.n}.webp`),carga(`img/${c.n}-relieve.png`)]),as=f.image.width/f.image.height;
+  const g=new T.PlaneGeometry(as,1,Math.round(150*Math.min(as,1.2)),170);g.translate((.5-c.cx)*as,.5-c.by,0);
+  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{f:{value:f},z:{value:z},re:{value:c.re},luz:{value:1},gir:{value:0},op:{value:1},ag:{value:0},negro:{value:0},tt:{value:0}},vertexShader:vs,fragmentShader:fs,transparent:true}));
+  const ej=new T.Group();ej.add(m);S.add(ej);
+  // sombra de contacto en el suelo
+  const so=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({uniforms:{o:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float o;void main(){float r=length(u);gl_FragColor=vec4(0.,0.,0.,o*(.62*exp(-r*r*7.)+.38*exp(-r*r*2.6))*smoothstep(1.,.7,r));}',transparent:true,depthWrite:false}));
+  so.renderOrder=-1;S.add(so);return{...c,as,m,ej,so}}));
+if(document.documentElement.classList.contains('sin3d'))throw new Error('3D tarde: se queda la portada fija');
+await Promise.race([document.fonts.load('800 60px Archivo'),new Promise(r=>setTimeout(r,2000))]).catch(()=>{});
+requestAnimationFrame(()=>{document.documentElement.classList.remove('sin3d');document.documentElement.classList.add('lista')});
+
+const ec=document.getElementById('escena'),pies=[...document.querySelectorAll('.pies p')];
+let W,H,dpr=Math.min(devicePixelRatio,2);
+const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;R.setPixelRatio(dpr);R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()};mide();new ResizeObserver(mide).observe(cv);
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sua=x=>{x=lim(x);return x*x*x*(x*(x*6-15)+10)};
+const rec=()=>lim(scrollY/(ec.offsetHeight-innerHeight));
+const meta=()=>lim(rec()/.68)*2,zambulle=()=>lim((rec()-.73)/.27); // primero los tres productos, luego la cámara entra en la copa
+const set=ec.querySelector('.set'),nom=ec.querySelector('.nombre'),esq=[...ec.querySelectorAll('.esq')];
+let bu=zambulle(),s=meta(),t=0,px=0,mx=0,ar=null,gi=0,ent=quieto?1:0;
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')px=e.clientX/innerWidth*2-1;if(ar!=null){gi=lim(gi+(e.clientX-ar)*.004,-.6,.6);ar=e.clientX}});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')ar=e.clientX});for(const k of['pointerup','pointercancel'])addEventListener(k,()=>ar=null);
+function cuadro(dt){
+  t+=dt;ent=Math.min(1,ent+dt/1.4);const m=meta();s=quieto?m:s+(m-s)*(1-Math.exp(-dt*6));{const z=zambulle();bu=quieto?z:bu+(z-bu)*(1-Math.exp(-dt*6))}mx+=(px-mx)*(1-Math.exp(-dt*4));if(ar==null)gi*=Math.exp(-dt*2.2);
+  const mv=W<=760;
+  obj.forEach((o,i)=>{
+    // cada producto se queda un rato y luego gira para dejar paso al siguiente
+    const d=s-i,q=d<0?-sua((-d-.2)/.32):sua((d-.2)/.32),v=Math.abs(q)<1&&Math.abs(d)<.52;
+    o.ej.visible=o.so.visible=v;if(!v)return;
+    const al=Math.min(o.al*ALTO,o.an*(mv?1.02:.62)*ALTO*C.aspect/o.as),sube=i==0?1-sua(ent):0;
+    const base=-ALTO*(mv?.245:.305)+(i==0?ALTO*.045:0);
+    const ry=-q*1.15+(quieto?0:Math.sin(t*.55)*.13+mx*.2)+gi;
+    o.ej.scale.setScalar(al);o.ej.position.set(-q*ALTO*C.aspect*.13,base+(quieto?0:Math.sin(t*.9)*.018)+.05,0);o.ej.rotation.set(0,ry,0);
+    const u=o.m.material.uniforms;u.gir.value=ry*2.2;u.tt.value=t;u.luz.value=(1-Math.abs(q)*.92)*(1-sube)*1.06;u.op.value=1-sua((Math.abs(q)-.45)/.5);
+    u.ag.value=0;u.negro.value=0;
+    if(i==2&&bu>0){const k=sua(bu/.72),K=Math.exp(k*Math.log(Math.max(12,7.5*C.aspect))),cy=.24*al; // centro del líquido
+      o.ej.scale.set(al*K,al*K,al);o.ej.rotation.y=ry*(1-k);o.ej.position.set(o.ej.position.x*(1-k),(o.ej.position.y+cy)*(1-k)-cy*K,0);
+      u.ag.value=k;u.negro.value=sua((bu-.5)/.46);u.luz.value=1.06+k*.12}
+    const an=al*(i==0?o.as*.95:i==1?.46:.62);o.so.scale.set(an*1.9,an*.34,1);o.so.position.set(o.ej.position.x,base+(i==0?al*.13:.02),-.4);o.so.material.uniforms.o.value=(1-Math.abs(q))*.95*(1-sube)*(i==2?1-lim(bu*4):1);
+  });
+  const sal=1-lim(bu*5);pies.forEach((p,i)=>p.style.opacity=(1-sua((Math.abs(s-i)-.26)/.2))*sal);esq.forEach(e=>e.style.opacity=bu>0?sal:'');
+  nom.style.opacity=bu>0?1-sua((bu-.26)/.16):'';set.style.setProperty('--luz',1-lim((bu-.45)*6));
+  R.render(S,C)}
+let u=0,len=0,vivo=true;
+requestAnimationFrame(function anda(ms){if(!vivo)return;requestAnimationFrame(anda);if(document.hidden||scrollY>ec.offsetHeight){u=ms;return}
+  const r=ms-u;u=ms;if(r>26&&r<200)len++;else len=Math.max(0,len-.5);if(len>45&&dpr>1){dpr=Math.max(1,dpr-.35);len=0;mide()} // si el móvil va justo, baja resolución y no fluidez
+  cuadro(Math.min(.05,r/1000))});
+</script>
+<script type="module">
+// El viaje: fotos reales con relieve colgadas en un pasillo oscuro. La cámara lo recorre con el scroll.
+import * as T from 'three';
+const sec=document.getElementById('viaje'),cv=document.getElementById('gl2'),fin=sec.querySelector('.fin'),fh=fin.firstElementChild;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const planB=e=>{console.warn('3D del recorrido desactivado',e);sec.classList.add('plana');sec.querySelectorAll('[data-src]').forEach(i=>i.src=i.dataset.src)};
+try{
+if(sec.classList.contains('plana'))throw new Error('3D tarde');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(new T.Color().setRGB(11/255,10/255,9/255,T.LinearSRGBColorSpace),1);R.outputColorSpace=T.LinearSRGBColorSpace;
+let roto=false;R.debug.onShaderError=(g,p)=>{roto=true;planB(g.getProgramInfoLog(p))};cv.addEventListener('webglcontextlost',e=>{e.preventDefault();roto=true;planB('contexto')});
+const S=new T.Scene(),C=new T.PerspectiveCamera(45,1,.1,60),TG=Math.tan(22.5*Math.PI/180);
+const {sin,cos,min,max,abs,exp,PI}=Math,lim=(x,a=0,b=1)=>min(b,max(a,x)),sua=x=>{x=lim(x);return x*x*(3-2*x)},mez=(a,b,k)=>a+(b-a)*k;
+await Promise.race([document.fonts.load('800 60px Archivo'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+
+const VS='uniform sampler2D z;uniform float re,vel;uniform vec4 rec;varying vec2 u,b;varying float dist;void main(){b=uv;u=rec.xy+(uv-.5)*rec.zw;float d=texture2D(z,u).r;vec3 q=position;vec2 g=smoothstep(vec2(0.),vec2(.16),uv)*smoothstep(vec2(0.),vec2(.16),1.-uv);q.z+=(d-.5)*re*g.x*g.y-vel*(uv.x-.5)*(uv.x-.5)*2.;vec4 m=modelViewMatrix*vec4(q,1.);dist=-m.z;gl_Position=projectionMatrix*m;}';
+const FS='uniform sampler2D f;uniform float op,luz;varying vec2 u;varying float dist;void main(){vec4 c=texture2D(f,u);float niebla=1.-smoothstep(4.5,7.5,dist);float cerca=smoothstep(.75,1.9,dist);gl_FragColor=vec4(mix(vec3(.043,.039,.035),c.rgb*1.1,niebla*luz),c.a*op*cerca);}';
+const FF='uniform sampler2D f;uniform float op,luz;varying vec2 u,b;varying float dist;void main(){vec3 c=texture2D(f,u).rgb*1.12;float niebla=1.-smoothstep(3.6,7.4,dist);float cerca=smoothstep(.7,2.1,dist);vec2 e=smoothstep(vec2(0.),vec2(.2,.16),b)*smoothstep(vec2(0.),vec2(.2,.12),1.-b);float pie=mix(.1,1.,smoothstep(.14,.6,b.y+b.x*.12));gl_FragColor=vec4(mix(vec3(.043,.039,.035),c*pie,niebla*luz*e.x*e.y),op*cerca);}';
+// La barra se enciende balda a balda, de izquierda a derecha
+const FB='uniform sampler2D f;uniform float op,luz,enc;varying vec2 u;varying float dist;void main(){vec3 c=texture2D(f,u).rgb;float balda=u.y>.76?0.:(u.y>.59?1.:(u.y>.35?2.:3.));float t=enc*4.6-balda-u.x*.55;float b=smoothstep(0.,.35,t);gl_FragColor=vec4(max(c*(.05*luz+b*1.08),vec3(.043,.039,.035)*(1.-b)),op);}';
+const blanco=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);blanco.needsUpdate=true;
+const mat=(f,z,re,fs=FS,o={})=>new T.ShaderMaterial({uniforms:{f:{value:f},z:{value:z||blanco},re:{value:re},vel:{value:0},rec:{value:new T.Vector4(.5,.5,1,1)},op:{value:1},luz:{value:1},enc:{value:0}},vertexShader:VS,fragmentShader:fs,transparent:true,...o});
+const lote=new T.TextureLoader(),tex=u=>new Promise((s,n)=>lote.load(u,t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=8;s(t)},undefined,n));
+const texto=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;t.anisotropy=8;return t};
+const letra=(x,p,s,a)=>{x.font=`${p} ${s}px Archivo, Arial, sans-serif`;if('fontStretch'in x)x.fontStretch=a||'normal'};
+
+// p: palabra gigante · f: foto, ancho/alto, título, detalle
+const RUTA=[{p:'CAFETERA'},{f:'v-cafetera',as:1.5,cx:.56,cy:.5,t:'Café recién hecho',d:'Desde las ocho. El sábado, desde las nueve'},{f:'v-tostada',as:.667,cx:.5,cy:.47,t:'Tostadas',d:'Con café o infusión, en la terraza'},
+ {p:'TERRAZA'},{f:'v-terraza',as:1.5,cx:.66,cy:.5,t:'Calle peatonal',d:'Sin coches, en pleno centro'},{f:'v-aceitunas',as:.75,cx:.55,cy:.36,t:'Gildas y conservas',d:'Y jamón y queso al corte'},
+ {p:'COCTELERA'},{f:'v-cocteles',as:1.5,cx:.55,cy:.5,t:'Cócteles',d:'Preparados en el momento'},{f:'v-vermut',as:1.509,cx:.46,cy:.5,t:'Ginebra, ron y whisky',d:'Viernes y sábados, hasta las tres'}];
+let z=0;RUTA.forEach((o,i)=>{z-=o.p?(i?4.9:0):(RUTA[i-1].p?3.9:4.1);o.z=z});
+const ZB=z-7.4,INI=5.2,DB=3.3; // fondo del pasillo, salida y distancia final a la barra
+const objs=[];let barra;
+for(const o of RUTA){
+  if(o.p){const t=texto(2048,420,x=>{letra(x,800,400,'expanded');x.fillStyle='#ece8e1';x.textAlign='center';const w=x.measureText(o.p).width,k=min(1,2000/w);x.setTransform(k,0,0,1,1024,352);x.fillText(o.p,0,0)});
+    o.m=new T.Mesh(new T.PlaneGeometry(1,420/2048),mat(t,null,0));o.m.renderOrder=5}
+  else{o.lado=objs.filter(q=>q.f).length%2?1:-1;
+    o.m=new T.Mesh(new T.PlaneGeometry(o.as,1,Math.round(90*o.as),90),mat(blanco,blanco,0,FF));o.m.visible=false;
+    o.c=new T.Mesh(new T.PlaneGeometry(1,.3),mat(texto(1400,420,x=>{x.fillStyle='#ece8e1';letra(x,700,150,'expanded');const k=min(1,1380/x.measureText(o.t).width);letra(x,700,150*k,'expanded');x.fillText(o.t,4,170);letra(x,500,72);const j=min(1,1380/x.measureText(o.d).width);letra(x,500,72*j);x.fillStyle='#ded8ce';x.fillText(o.d,6,300)}),null,0));
+    S.add(o.c)}
+  if(o.f){o.m.renderOrder=o.z;o.m.material.depthWrite=false;o.c.renderOrder=6;o.c.material.depthTest=false}else o.m.material.depthTest=false;
+  S.add(o.m);objs.push(o)}
+barra=new T.Mesh(new T.PlaneGeometry(1.508,1,170,110),mat(blanco,blanco,0,FB));barra.visible=false;barra.renderOrder=-90;barra.material.depthWrite=false;S.add(barra);
+// Motas en la luz: dan escala y profundidad al movimiento
+const NP=420,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*9;pp[i*3+1]=(Math.random()-.5)*6;pp[i*3+2]=INI-Math.random()*(INI-ZB)}
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+const motas=new T.Points(pg,new T.ShaderMaterial({uniforms:{t:{value:0},e:{value:1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:'uniform float t,e;varying float a;void main(){vec3 q=position;q.x+=sin(t*.25+position.z*3.)*.18;q.y+=cos(t*.2+position.x*4.)*.18;vec4 m=modelViewMatrix*vec4(q,1.);float d=-m.z;a=(1.-smoothstep(3.,11.,d))*smoothstep(.3,1.4,d);gl_Position=projectionMatrix*m;gl_PointSize=clamp(e*9./max(d,.3),1.,26.);}',
+  fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.86,.66)*smoothstep(.5,0.,r)*a*.34,1.);}'}));
+motas.frustumCulled=false;motas.renderOrder=4;motas.material.depthTest=false;S.add(motas);
+
+// Carga cuando te acercas
+let pedido=false;
+const pide=async()=>{if(pedido)return;pedido=true;try{
+  await Promise.all(objs.filter(o=>o.f).map(async o=>{const[f,z]=await Promise.all([tex(`img/${o.f}.webp`),tex(`img/${o.f}-z.png`)]);const u=o.m.material.uniforms;u.f.value=f;u.z.value=z;u.re.value=.62;o.m.visible=true;o.ap=0;R.initTexture(f)}));
+  const[f,z]=await Promise.all([tex('img/barra.webp'),tex('img/barra-z.png')]);const u=barra.material.uniforms;u.f.value=f;u.z.value=z;u.re.value=.34;barra.visible=true;listo=true}catch(e){roto=true;planB(e)}};
+let listo=false;new IntersectionObserver(e=>e[0].isIntersecting&&pide(),{rootMargin:'250% 0px'}).observe(sec);
+
+let W,H,mv,dpr=min(devicePixelRatio,2);
+const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;mv=W/H<.85;R.setPixelRatio(mv?min(dpr,1.75):dpr);R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();motas.material.uniforms.e.value=H*dpr/420;
+  // cada foto cubre la pantalla entera en su parada y se recorta por su punto de interés
+  const lej=(mv?3.85:3.2)*1.05,fh=2*lej*TG,fw=fh*C.aspect,cd=(mv?3.6:2.93)-.32,ch=2*cd*TG,cw=ch*C.aspect;
+  for(const o of objs){
+    if(o.p){const w=2*4.6*TG*C.aspect*(mv?.82:.8);o.m.scale.set(w,w*(mv?1.6:1),1);o.m.position.set(0,.05,o.z);continue}
+    const a=C.aspect,qx=min(1,a/o.as),qy=min(1,o.as/a);o.m.material.uniforms.rec.value.set(lim(o.cx,qx/2,1-qx/2),lim(o.cy,qy/2,1-qy/2),qx,qy);
+    o.x=0;o.m.scale.set(fw/o.as,fh,1);o.m.position.set(0,0,o.z);o.m.rotation.y=0;
+    const c=mv?cw*.88:min(cw*.46,ch*.95);o.c.scale.set(c,c,1);o.c.position.set(-cw/2+cw*(mv?.06:.036)+c/2,-ch/2+ch*(mv?.135:.125)+c*.1,o.z+.32)}
+  const bh=2*DB*TG,bw=bh*C.aspect,k=max(bh,bw/1.508)*1.16;barra.scale.set(k,k,1);barra.position.set(0,0,ZB)};
+mide();new ResizeObserver(mide).observe(cv);
+
+const meta=()=>lim(-sec.getBoundingClientRect().top/(sec.offsetHeight-innerHeight));
+// La cámara frena delante de cada foto y acelera entre una y otra
+const paradas=[[0,INI]],ht=.80;let n=objs.length;
+objs.forEach((o,i)=>{const a=(i+.55)/n*ht;paradas.push([a-.019,()=>o.z+(o.p?4.4:(mv?3.75:3.1))],[a+.019,()=>o.z+(o.p?3.5:(mv?3.45:2.76))])});
+paradas.push([ht+.05,()=>ZB+DB+.5],[1,()=>ZB+DB-.28]);
+const val=q=>typeof q=='function'?q():q;
+const camZ=p=>{for(let i=1;i<paradas.length;i++)if(p<=paradas[i][0]){const[a,x]=paradas[i-1],[b,y]=paradas[i],k=(p-a)/(b-a);return mez(val(x),val(y),i%2?sua(k)*.75+k*.25:k)}return val(paradas.at(-1)[1])};
+let p=meta(),t=0,mx=0,my=0,px=0,py=0,vel=0,zA=INI,cx=0;
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1}});
+function cuadro(dt){
+  t+=dt;const m=meta();p=quieto?m:p+(m-p)*(1-exp(-dt*5));const f=1-exp(-dt*3.5);mx+=(px-mx)*f;my+=(py-my)*f;
+  const zc=camZ(p);vel+=(lim((zA-zc)/max(dt,.004)*.05,-1,1)-vel)*min(1,dt*6);zA=zc;
+  // se inclina hacia la foto que toca
+  let s=0,w=0;for(const o of objs)if(o.f){const d=zc-o.z,g=exp(-(d-3)*(d-3)*.5);s+=o.lado*g;w+=g}
+  const ob=w>.02?s/max(w,1)*0:0;cx+=(ob-cx)*min(1,dt*4);
+  const fi=sua((p-ht)/.07);
+  C.position.set(cx*(1-fi)+mx*.13,-my*.08+(quieto?0:sin(t*.6)*.015),zc);C.rotation.set(my*.012,-cx*.12-mx*.03,(quieto?0:-vel*cx*.12));
+  C.fov=45+abs(vel)*5*(1-fi);C.updateProjectionMatrix();
+  for(const o of objs){const d=zc-o.z,ve=d>.4&&d<13;if(o.p){o.m.visible=ve;o.m.material.uniforms.op.value=(1-sua((2.9-d)/1.1))*sua((6.4-d)/1.1);continue}
+    o.c.visible=ve&&d<6;if(o.ap!=null){o.ap=min(1,o.ap+dt*1.5);o.m.visible=ve}
+    o.m.material.uniforms.luz.value=o.ap||0;o.m.material.uniforms.vel.value=vel*.5;o.c.material.uniforms.op.value=sua((4.6-d)/1.1)*sua((d-1.7)/.7);
+    }
+  const e=lim((p-ht-.042)/.09);barra.visible=listo&&p>ht-.12;barra.material.uniforms.enc.value=e;barra.material.uniforms.luz.value=sua((p-ht+.08)/.08);barra.material.uniforms.op.value=sua((p-ht+.12)/.05);
+  motas.material.uniforms.t.value=quieto?0:t;
+  const q=lim((p-ht-.09)/.05),q2=lim((p-ht-.105)/.05);fin.style.opacity=q>0?1:0;fin.style.setProperty('--q',sua(q));fh.style.setProperty('--q2',sua(q2));
+  R.render(S,C)}
+let u=0,len=0,vivo=true;
+requestAnimationFrame(function anda(ms){if(!vivo||roto)return;requestAnimationFrame(anda);const b=sec.getBoundingClientRect();if(document.hidden||b.top>innerHeight||b.bottom<0){u=ms;return}
+  const r=ms-u;u=ms;if(r>26&&r<200)len++;else len=max(0,len-.5);if(len>45&&dpr>1){dpr=max(1,dpr-.35);len=0;mide()}cuadro(min(.05,r/1000))});
+}catch(e){planB(e)}
+</script>
+</body>
+</html>
