@@ -47,7 +47,15 @@ button,select{font:inherit;color:inherit}
 .nombre{position:absolute;z-index:-2;left:0;right:0;top:47%;translate:0 -54%;text-align:center;font-weight:800;font-stretch:112%;font-size:19vw;line-height:.74;letter-spacing:-.045em;white-space:nowrap;user-select:none}
 .nombre span{display:inline-block}
 #gl,#fija{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;touch-action:pan-y}
-#fija{object-fit:contain;padding:22svh 20vw 24svh;visibility:hidden}.sin3d #fija{visibility:visible}.sin3d #escena{height:100svh}
+#fija{object-fit:contain;padding:22svh 20vw 24svh;visibility:hidden}.sin3d #fija{visibility:visible}.sin3d #escena{height:100svh!important}
+/* Movil: cada gesto avanza una sola parada */
+.pasos{scroll-snap-type:y mandatory}
+.para{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.tactil #escena{height:360vh}.tactil #viaje{height:804vh}.tactil #horario,.tactil #reserva{height:100vh;scroll-snap-align:start;scroll-snap-stop:always}.tactil #reservar{top:0}
+html:has(.plana){scroll-snap-type:none}
+.tactil .c2{transform:translateX(calc(var(--p,0)*64vw - 32vw))}.tactil .plana{height:auto!important}
+.tactil #sitio{scroll-snap-align:start;scroll-snap-stop:always}.tactil footer{scroll-snap-align:end}
+.pasos.sin3d{scroll-snap-type:none}
 /* Entrada: todo espera a estar cargado y sube a la vez */
 .nombre b{display:inline-block;font-weight:inherit;transition:transform 1.25s cubic-bezier(.16,1,.3,1) calc(var(--n)*55ms),opacity .7s calc(var(--n)*55ms)}
 .set::before,.set::after,.esq,.pies,#contacto,#barra{transition:opacity 1.1s .55s}
@@ -110,7 +118,7 @@ html:not(.lista) :is(.set,x)::before,html:not(.lista) :is(.esq,.pies,#contacto,#
 
 <style>
 /* Un solo plano de cámara: de la primera taza a la barra encendida */
-#viaje{height:540vh;position:relative;background:var(--negro)}
+#escena{z-index:2}#viaje{margin-top:-100vh;margin-top:-100svh;z-index:1;height:540vh;position:relative;background:var(--negro)}
 .plano{position:sticky;top:0;height:100svh;overflow:hidden}
 #gl2{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fin{position:absolute;left:var(--m);right:var(--m);bottom:calc(5svh + 106px);opacity:0;pointer-events:none}
@@ -118,7 +126,7 @@ html:not(.lista) :is(.set,x)::before,html:not(.lista) :is(.esq,.pies,#contacto,#
 .fin h2{position:relative;font-size:clamp(44px,8.4vw,150px);line-height:.92;font-weight:800;max-width:9em}
 .fin h2 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.fin h2 span b{display:block;font-weight:inherit;transform:translateY(calc((1 - var(--q,0))*110%))}
 .fin h2 span+span b{transform:translateY(calc((1 - var(--q2,0))*110%))}
-#viaje.plana{height:auto}#viaje.plana .plano{display:none}
+#viaje.plana{height:auto;margin-top:0}#viaje.plana .plano{display:none}
 .carta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .plana .carta{position:static;width:auto;height:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 24px;padding:80px var(--m)}
 .carta img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:12px}
@@ -305,11 +313,22 @@ const zonas=[['horario','horario'],['reserva','reservar'],['sitio','donde']].map
 const marca=()=>{const c=document.documentElement.classList;c.toggle('movido',scrollY>24);c.toggle('claro',$('sitio').getBoundingClientRect().top<46);for(const[s,a]of zonas){const b=s.getBoundingClientRect(),v=innerHeight/2;b.top<v&&b.bottom>v?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}};
 addEventListener('scroll',marca,{passive:true});marca();
 
+// Paradas del movil: fraccion del recorrido de cada seccion donde la escena esta quieta
+if(matchMedia('(pointer:coarse)').matches){
+  document.documentElement.classList.add('tactil');
+  // el ajuste se activa con el primer toque: asi la pagina siempre abre por arriba
+  addEventListener('touchstart',()=>document.documentElement.classList.add('pasos'),{once:true,passive:true});
+  const P={escena:[0,.34,.68],viaje:[1/8,2/8,3/8,4/8,5/8,6/8,7/8,1]},ms=[];
+  for(const k in P)for(const f of P[k]){const i=document.createElement('i');i.className='para';i.dataset.f=f;$(k).append(i);ms.push(i)}
+  let an=0;const pon=()=>{if(innerWidth==an)return;an=innerWidth;for(const i of ms){const s=i.parentElement;i.style.top=Math.round(i.dataset.f*(s.offsetHeight-innerHeight))+'px'}};
+  pon();addEventListener('resize',pon);
+}
+
 // Movimiento ligado al scroll: cada bloque recibe --p, de 0 a 1
 const movs=[...document.querySelectorAll('[data-p]')],lento=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pr=e=>{const b=e.getBoundingClientRect(),v=innerHeight;return e.dataset.p=='fijo'?-b.top/(b.height-v):e.dataset.p=='fin'?(v-b.top)/b.height:(v-b.top)/(b.height+v)};
-const vals=new Map;let corre=0;
-const mueve=()=>{let sigue=0;for(const e of movs){const m=Math.min(1,Math.max(0,pr(e))),a=vals.get(e)??m,n=lento?a+(m-a)*.12:m;if(Math.abs(m-n)>.0004)sigue=1;vals.set(e,n);if(n!==a||!e.style.cssText)e.style.setProperty('--p',n.toFixed(4))}
+const pr=e=>{const b=e.getBoundingClientRect(),v=innerHeight;if(e.dataset.p=='fijo'&&paso<.1)return((v-b.top)/v-.4)/.6;return e.dataset.p=='fijo'?-b.top/(b.height-v):e.dataset.p=='fin'?(v-b.top)/b.height:(v-b.top)/(b.height+v)};
+const vals=new Map,paso=matchMedia('(pointer:coarse)').matches?.055:.12;let corre=0;
+const mueve=()=>{let sigue=0;for(const e of movs){const m=Math.min(1,Math.max(0,pr(e))),a=vals.get(e)??m,n=lento?a+(m-a)*paso:m;if(Math.abs(m-n)>.0004)sigue=1;vals.set(e,n);if(n!==a||!e.style.cssText)e.style.setProperty('--p',n.toFixed(4))}
   corre=sigue;if(sigue)requestAnimationFrame(mueve)};
 const tira=()=>{if(!corre){corre=1;requestAnimationFrame(mueve)}};
 addEventListener('scroll',tira,{passive:true});addEventListener('resize',tira);mueve();
@@ -377,10 +396,11 @@ function cuadro(dt){
     u.ag.value=0;u.negro.value=0;
     if(i==2&&bu>0){const k=sua(bu/.72),K=Math.exp(k*Math.log(Math.max(12,7.5*C.aspect))),cy=.24*al; // centro del líquido
       o.ej.scale.set(al*K,al*K,al);o.ej.rotation.y=ry*(1-k);o.ej.position.set(o.ej.position.x*(1-k),(o.ej.position.y+cy)*(1-k)-cy*K,0);
-      u.ag.value=k;u.negro.value=sua((bu-.5)/.46);u.luz.value=1.06+k*.12}
+      u.ag.value=k;u.negro.value=sua((bu-.46)/.4);u.op.value=1-sua((bu-.7)/.28);u.luz.value=1.06+k*.12}
     const an=al*(i==0?o.as*.95:i==1?.46:.62);o.so.scale.set(an*1.9,an*.34,1);o.so.position.set(o.ej.position.x,base+(i==0?al*.13:.02),-.4);o.so.material.uniforms.o.value=(1-Math.abs(q))*.95*(1-sube)*(i==2?1-lim(bu*4):1);
   });
   const sal=1-lim(bu*5);pies.forEach((p,i)=>p.style.opacity=(1-sua((Math.abs(s-i)-.26)/.2))*sal);esq.forEach(e=>e.style.opacity=bu>0?sal:'');
+  {const f=ec.offsetHeight-innerHeight,x=scrollY-f;set.style.transform=x>0&&x<innerHeight&&bu<.995?`translateY(${x}px)`:''} // la copa no se va hasta terminar de disolverse
   nom.style.opacity=bu>0?1-sua((bu-.26)/.16):'';set.style.setProperty('--luz',1-lim((bu-.45)*6));
   R.render(S,C)}
 let u=0,len=0,vivo=true;
@@ -457,17 +477,19 @@ const mide=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;mv=W/H<.85;R.set
   const bh=2*DB*TG,bw=bh*C.aspect,k=max(bh,bw/1.508)*1.16;barra.scale.set(k,k,1);barra.position.set(0,0,ZB)};
 mide();new ResizeObserver(mide).observe(cv);
 
-const meta=()=>lim(-sec.getBoundingClientRect().top/(sec.offsetHeight-innerHeight));
+const PT=[0,.049,.138,.227,.404,.493,.671,.76,.985]; // en el movil, las paradas quedan a la misma distancia
+const meta=()=>{const q=lim(-sec.getBoundingClientRect().top/(sec.offsetHeight-innerHeight));if(!tactil)return q;const x=q*8,i=min(7,Math.floor(x));return mez(PT[i],PT[i+1],x-i)};
 // La cámara frena delante de cada foto y acelera entre una y otra
 const paradas=[[0,INI]],ht=.80;let n=objs.length;
 objs.forEach((o,i)=>{const a=(i+.55)/n*ht;paradas.push([a-.019,()=>o.z+(o.p?4.4:(mv?3.75:3.1))],[a+.019,()=>o.z+(o.p?3.5:(mv?3.45:2.76))])});
 paradas.push([ht+.05,()=>ZB+DB+.5],[1,()=>ZB+DB-.28]);
 const val=q=>typeof q=='function'?q():q;
 const camZ=p=>{for(let i=1;i<paradas.length;i++)if(p<=paradas[i][0]){const[a,x]=paradas[i-1],[b,y]=paradas[i],k=(p-a)/(b-a);return mez(val(x),val(y),i%2?sua(k)*.75+k*.25:k)}return val(paradas.at(-1)[1])};
+const tactil=matchMedia('(pointer:coarse)').matches;
 let p=meta(),t=0,mx=0,my=0,px=0,py=0,vel=0,zA=INI,cx=0;
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1}});
 function cuadro(dt){
-  t+=dt;const m=meta();p=quieto?m:p+(m-p)*(1-exp(-dt*5));const f=1-exp(-dt*3.5);mx+=(px-mx)*f;my+=(py-my)*f;
+  t+=dt;const m=meta();p=quieto?m:p+(m-p)*(1-exp(-dt*(tactil?3.4:5)));const f=1-exp(-dt*3.5);mx+=(px-mx)*f;my+=(py-my)*f;
   const zc=camZ(p);vel+=(lim((zA-zc)/max(dt,.004)*.05,-1,1)-vel)*min(1,dt*6);zA=zc;
   // se inclina hacia la foto que toca
   let s=0,w=0;for(const o of objs)if(o.f){const d=zc-o.z,g=exp(-(d-3)*(d-3)*.5);s+=o.lado*g;w+=g}
@@ -482,6 +504,7 @@ function cuadro(dt){
   const e=lim((p-ht-.042)/.09);barra.visible=listo&&p>ht-.12;barra.material.uniforms.enc.value=e;barra.material.uniforms.luz.value=sua((p-ht+.08)/.08);barra.material.uniforms.op.value=sua((p-ht+.12)/.05);
   motas.material.uniforms.t.value=quieto?0:t;
   const q=lim((p-ht-.09)/.05),q2=lim((p-ht-.105)/.05);fin.style.opacity=q>0?1:0;fin.style.setProperty('--q',sua(q));fh.style.setProperty('--q2',sua(q2));
+  cv.style.opacity=sua(p/.014);
   R.render(S,C)}
 let u=0,len=0,vivo=true;
 requestAnimationFrame(function anda(ms){if(!vivo||roto)return;requestAnimationFrame(anda);const b=sec.getBoundingClientRect();if(document.hidden||b.top>innerHeight||b.bottom<0){u=ms;return}
